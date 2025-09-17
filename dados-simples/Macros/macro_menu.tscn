@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://icp2suqpr0bi"]
+
+[ext_resource type="Script" path="res://Macros/macro_menu.gd" id="1_a8gym"]
+[ext_resource type="Script" path="res://db/service.gd" id="2_dgys0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t482j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbcto"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="MacroMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a8gym")
+
+[node name="CategoryMenu" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CategoryMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Padding" type="Panel" parent="CategoryMenu/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t482j")
+
+[node name="TitleLabel" type="Label" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = "Your Categories"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="CategoryMenu/VBoxContainer/TitleLabel"]
+layout_mode = 2
+offset_left = 1059.0
+offset_top = -4.0
+offset_right = 1197.0
+offset_bottom = 68.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = " Back "
+
+[node name="HSeparator" type="HSeparator" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_vbcto")
+
+[node name="Categories" type="VBoxContainer" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="AddNew" type="Button" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = " Add+ "
+
+[node name="DbService" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_dgys0")
+
+[connection signal="pressed" from="CategoryMenu/VBoxContainer/TitleLabel/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CategoryMenu/VBoxContainer/AddNew" to="." method="_on_add_new_pressed"]

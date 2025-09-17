@@ -1,0 +1,98 @@
+[gd_scene load_steps=3 format=3 uid="uid://brcwdmj6wn3bk"]
+
+[ext_resource type="Script" path="res://db/db_debug.gd" id="1_8idin"]
+[ext_resource type="PackedScene" uid="uid://c2bgxk2pk1dxc" path="res://db/db_service.tscn" id="1_ygsmk"]
+
+[node name="DbDebug" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1148.0
+offset_bottom = -2041.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.93692, 4.93692)
+script = ExtResource("1_8idin")
+
+[node name="DbService" parent="." instance=ExtResource("1_ygsmk")]
+layout_mode = 1
+
+[node name="Insert" type="Button" parent="."]
+layout_mode = 0
+offset_left = 92.3652
+offset_top = 40.3085
+offset_right = 146.365
+offset_bottom = 71.3085
+scale = Vector2(2.17961, 2.17961)
+text = "Insert"
+
+[node name="Get" type="Button" parent="."]
+layout_mode = 0
+offset_left = 37.8778
+offset_top = 107.962
+offset_right = 91.8778
+offset_bottom = 138.962
+scale = Vector2(2.17961, 2.17961)
+text = "Get"
+
+[node name="All" type="Button" parent="."]
+layout_mode = 0
+offset_left = 155.562
+offset_top = 107.962
+offset_right = 209.562
+offset_bottom = 138.962
+scale = Vector2(2.17961, 2.17961)
+text = "All
+"
+
+[node name="Update" type="Button" parent="."]
+layout_mode = 0
+offset_left = 92.3652
+offset_top = 175.615
+offset_right = 146.365
+offset_bottom = 206.615
+scale = Vector2(2.17961, 2.17961)
+text = "Update"
+
+[node name="Delete" type="Button" parent="."]
+layout_mode = 0
+offset_left = 92.3652
+offset_top = 243.269
+offset_right = 157.365
+offset_bottom = 274.269
+scale = Vector2(2.17961, 2.17961)
+text = "Delete"
+
+[node name="CatName" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 67.0625
+offset_bottom = 31.0
+scale = Vector2(1.24635, 1.24635)
+placeholder_text = "name..."
+
+[node name="CatId" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 189.997
+offset_right = 67.0625
+offset_bottom = 220.997
+scale = Vector2(1.24635, 1.24635)
+placeholder_text = "id..."
+
+[node name="InsertMacro" type="Button" parent="."]
+layout_mode = 0
+offset_left = 83.6553
+offset_top = 342.723
+offset_right = 150.655
+offset_bottom = 373.723
+scale = Vector2(2.17961, 2.17961)
+text = "+macro"
+
+[connection signal="pressed" from="Insert" to="." method="_on_insert_pressed"]
+[connection signal="pressed" from="Get" to="." method="_on_get_pressed"]
+[connection signal="pressed" from="All" to="." method="_on_all_pressed"]
+[connection signal="pressed" from="Update" to="." method="_on_update_pressed"]
+[connection signal="pressed" from="Delete" to="." method="_on_delete_pressed"]
+[connection signal="pressed" from="InsertMacro" to="." method="_on_insert_macro_pressed"]

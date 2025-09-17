@@ -1,0 +1,284 @@
+[gd_scene load_steps=19 format=3 uid="uid://djvj8fdqdc7lf"]
+
+[ext_resource type="Script" path="res://throw_box.gd" id="1_6j36d"]
+[ext_resource type="PackedScene" uid="uid://c2bgxk2pk1dxc" path="res://db/db_service.tscn" id="2_0wl6a"]
+[ext_resource type="PackedScene" uid="uid://wlbv8gam2evh" path="res://History/History.tscn" id="2_885hy"]
+[ext_resource type="Texture2D" uid="uid://cacswojg6oqu2" path="res://hamburger_svg.svg" id="2_mxqy7"]
+[ext_resource type="Texture2D" uid="uid://1v0ixrhd6nga" path="res://trash.svg" id="3_rgivq"]
+[ext_resource type="PackedScene" uid="uid://bsyvqhr3i0onr" path="res://GUI/dice_stash.tscn" id="4_5ml8n"]
+[ext_resource type="Script" path="res://clear_button.gd" id="4_mnkps"]
+[ext_resource type="Script" path="res://debug_log_btn.gd" id="4_o6ck6"]
+[ext_resource type="Script" path="res://category_stash.gd" id="8_3xahh"]
+[ext_resource type="Script" path="res://macros_stash.gd" id="9_cxi1n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6152r"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3bwlx"]
+bounce = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6bvt"]
+size = Vector3(30, 20, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_00hup"]
+albedo_color = Color(0.221806, 0, 0.00575528, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_k21td"]
+material = SubResource("StandardMaterial3D_00hup")
+size = Vector2(30, 30)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2rdbf"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_gjig8"]
+sky_material = SubResource("ProceduralSkyMaterial_2rdbf")
+
+[sub_resource type="Environment" id="Environment_0ieq5"]
+sky = SubResource("Sky_gjig8")
+ambient_light_source = 2
+ambient_light_color = Color(0.724643, 0.724643, 0.724642, 1)
+
+[node name="ThrowBox" type="Node3D"]
+script = ExtResource("1_6j36d")
+
+[node name="DbService" parent="." instance=ExtResource("2_0wl6a")]
+unique_name_in_owner = true
+
+[node name="Table" type="Node3D" parent="."]
+
+[node name="Table" type="StaticBody3D" parent="Table"]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24509, 0)
+shape = SubResource("BoxShape3D_6152r")
+
+[node name="Boundaries" type="StaticBody3D" parent="Table"]
+physics_material_override = SubResource("PhysicsMaterial_3bwlx")
+
+[node name="North" type="CollisionShape3D" parent="Table/Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -12.0608)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="South" type="CollisionShape3D" parent="Table/Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0.069009)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="East" type="CollisionShape3D" parent="Table/Boundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6.8, 6, -0.8)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="West" type="CollisionShape3D" parent="Table/Boundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -6.8, 6, -0.8)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_k21td")
+skeleton = NodePath("../..")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0ieq5")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 18.9599, 0)
+
+[node name="Control" type="Control" parent="Camera3D"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 90.0
+offset_top = 99.0
+offset_right = 130.0
+offset_bottom = 139.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/Control"]
+layout_mode = 1
+offset_right = 90.0
+offset_bottom = 94.0
+scale = Vector2(1.89125, 1.89125)
+
+[node name="OpenCategoryMenu" type="Button" parent="Camera3D/Control/VBoxContainer"]
+layout_mode = 2
+icon = ExtResource("2_mxqy7")
+icon_alignment = 1
+
+[node name="UseDice" type="Button" parent="Camera3D/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Dice"
+
+[node name="UseMacros" type="Button" parent="Camera3D/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 46
+text = "Macros"
+
+[node name="DebugLog" type="Button" parent="Camera3D/Control/VBoxContainer" groups=["debug"]]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 46
+text = "Log       "
+script = ExtResource("4_o6ck6")
+
+[node name="History" parent="Camera3D" instance=ExtResource("2_885hy")]
+unique_name_in_owner = true
+visible = false
+
+[node name="DiceControl" type="Control" parent="Camera3D"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -246.0
+offset_right = 1440.0
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Camera3D/DiceControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -1289.0
+offset_right = 1440.0
+offset_bottom = -3.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/DiceControl/PanelContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="RollResultLabel" type="Label" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1071, 84)
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+autowrap_mode = 2
+clip_text = true
+
+[node name="RollSumLabel" type="Label" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+clip_text = true
+
+[node name="OpenHistory" type="Button" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 46
+text = "History"
+icon_alignment = 1
+expand_icon = true
+
+[node name="ClearButton" type="Button" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 46
+icon = ExtResource("3_rgivq")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_mnkps")
+
+[node name="DiceStash" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer" instance=ExtResource("4_5ml8n")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Categories" type="ScrollContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("8_3xahh")
+
+[node name="List" type="VBoxContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/Categories"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Macros" type="ScrollContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("9_cxi1n")
+
+[node name="List" type="VBoxContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/Macros"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="HBoxContainer" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/Macros/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/Macros/List/Header"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 46
+text = "Nome"
+
+[node name="Back" type="Button" parent="Camera3D/DiceControl/PanelContainer/VBoxContainer/Macros/List/Header"]
+custom_minimum_size = Vector2(181, 150)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 46
+text = " Back "
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 4.52419, 0)
+billboard = 1
+font_size = 128
+autowrap_mode = 1
+width = 1000.0
+
+[node name="Dice" type="Node3D" parent="."]
+
+[node name="Spawns" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.42249)
+
+[node name="D10Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, 0)
+gizmo_extents = 1.05
+
+[node name="D12Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+gizmo_extents = 1.05
+
+[node name="D20Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, 0)
+gizmo_extents = 1.05
+
+[node name="D8Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, -3)
+gizmo_extents = 1.05
+
+[node name="D6Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -3)
+gizmo_extents = 1.05
+
+[node name="D4Spawn" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, -3)
+gizmo_extents = 1.05
+
+[connection signal="pressed" from="Camera3D/Control/VBoxContainer/OpenCategoryMenu" to="." method="_on_open_category_menu_pressed"]
+[connection signal="pressed" from="Camera3D/Control/VBoxContainer/UseDice" to="." method="_on_use_dice_pressed"]
+[connection signal="pressed" from="Camera3D/Control/VBoxContainer/UseMacros" to="." method="_on_use_macros_pressed"]
+[connection signal="pressed" from="Camera3D/DiceControl/PanelContainer/VBoxContainer/HBoxContainer/OpenHistory" to="." method="_on_open_history_pressed"]
+
+[editable path="Camera3D/DiceControl/PanelContainer/VBoxContainer/DiceStash"]

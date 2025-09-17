@@ -1,0 +1,4 @@
+dados-simples/addons/*
+!dados-simples/addons/manifest
+dice/*
+icons/*

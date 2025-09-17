@@ -1,0 +1,39 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://chrpboi6b0ml8"
+path.s3tc="res://.godot/imported/d10_simple_d10.png-3f43ea853fbfc25b42052d1102335aac.s3tc.ctex"
+path.etc2="res://.godot/imported/d10_simple_d10.png-3f43ea853fbfc25b42052d1102335aac.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "08774df1f756c37761f15558c9a9db59"
+}
+
+[deps]
+
+source_file="res://Dice/D10/d10_simple_d10.png"
+dest_files=["res://.godot/imported/d10_simple_d10.png-3f43ea853fbfc25b42052d1102335aac.s3tc.ctex", "res://.godot/imported/d10_simple_d10.png-3f43ea853fbfc25b42052d1102335aac.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

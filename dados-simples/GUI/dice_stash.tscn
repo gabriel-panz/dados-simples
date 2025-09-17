@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3 uid="uid://bsyvqhr3i0onr"]
+
+[ext_resource type="Script" path="res://dice_stash.gd" id="1_r3q64"]
+[ext_resource type="PackedScene" uid="uid://djvhn6y5sq0v3" path="res://GUI/DiceAdder/dice_adder.tscn" id="2_at2et"]
+[ext_resource type="Texture2D" uid="uid://cy2yh706uy54r" path="res://Dice/D4/d4.svg" id="4_ac1pt"]
+[ext_resource type="Texture2D" uid="uid://dsxde537s84ai" path="res://Dice/D6/d6.svg" id="6_cj1rp"]
+[ext_resource type="Texture2D" uid="uid://bls6r2hymrbxo" path="res://Dice/D8/d8.svg" id="8_n7uku"]
+[ext_resource type="PackedScene" uid="uid://saks3m25j3u4" path="res://GUI/BonusAdder/bonus_adder.tscn" id="9_6dh1e"]
+[ext_resource type="Texture2D" uid="uid://cwuxdh8302x1m" path="res://Dice/D10/d10.svg" id="10_owaro"]
+[ext_resource type="Texture2D" uid="uid://budw6w1clrq18" path="res://Dice/D12/d12.svg" id="12_kvifq"]
+[ext_resource type="Texture2D" uid="uid://ccb4r15mhv6c3" path="res://Dice/D20/d20.svg" id="14_nu304"]
+
+[node name="DiceStash" type="VBoxContainer"]
+script = ExtResource("1_r3q64")
+
+[node name="Row1" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DiceAdderD4" parent="Row1" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D4"
+die_icon = ExtResource("4_ac1pt")
+
+[node name="DiceAdderD6" parent="Row1" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D6"
+die_icon = ExtResource("6_cj1rp")
+
+[node name="DiceAdderD8" parent="Row1" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D8"
+die_icon = ExtResource("8_n7uku")
+
+[node name="Row2" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DiceAdderD10" parent="Row2" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D10"
+die_icon = ExtResource("10_owaro")
+
+[node name="DiceAdderD12" parent="Row2" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D12"
+die_icon = ExtResource("12_kvifq")
+
+[node name="DiceAdderD20" parent="Row2" instance=ExtResource("2_at2et")]
+layout_mode = 2
+represented_die_name = "D20"
+die_icon = ExtResource("14_nu304")
+
+[node name="Row3" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BonusAdder" parent="Row3" instance=ExtResource("9_6dh1e")]
+layout_mode = 2

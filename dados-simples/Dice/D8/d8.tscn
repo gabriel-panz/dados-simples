@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3 uid="uid://iwpav5nefu3i"]
+
+[ext_resource type="Script" path="res://Dice/die.gd" id="1_a0rwh"]
+[ext_resource type="PackedScene" uid="uid://ybmex6otbudb" path="res://Dice/die_rc.tscn" id="2_7j2l4"]
+[ext_resource type="PackedScene" uid="uid://rflc5pqp0lyv" path="res://Dice/D8/d8_better.glb" id="2_8ihrv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hhq4k"]
+points = PackedVector3Array(-0.000195742, 1, -0.000195742, 1, -0.000195742, -0.000195742, -0.000195742, -0.000195742, -1, -1, -0.000195742, -0.000195742, -0.000195742, -0.000195742, 1, -0.000195742, -1, -0.000195742)
+
+[node name="D8" type="RigidBody3D"]
+gravity_scale = 2.0
+freeze = true
+script = ExtResource("1_a0rwh")
+die_name = "D8"
+
+[node name="d8_better" parent="." instance=ExtResource("2_8ihrv")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_hhq4k")
+
+[node name="Raycasts" type="Node3D" parent="."]
+
+[node name="One" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.381843, 0.435776, 0)
+target_position = Vector3(0.1, 0.1, 0)
+opposite_face = 6
+
+[node name="Two" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382, -0.436, 0)
+target_position = Vector3(0.1, -0.1, 0)
+opposite_face = 5
+
+[node name="Four" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.436, 0.382)
+target_position = Vector3(0, 0.1, 0.1)
+opposite_face = 7
+
+[node name="Three" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.436, 0.382)
+target_position = Vector3(0, -0.1, 0.1)
+opposite_face = 8
+
+[node name="Five" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.382, 0.436, 0)
+target_position = Vector3(-0.1, 0.1, 0)
+opposite_face = 2
+
+[node name="Six" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.382, -0.436, 0)
+target_position = Vector3(-0.1, -0.1, 0)
+opposite_face = 1
+
+[node name="Seven" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.436, -0.382)
+target_position = Vector3(0, -0.1, -0.1)
+opposite_face = 4
+
+[node name="Eight" parent="Raycasts" instance=ExtResource("2_7j2l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.436, -0.382)
+target_position = Vector3(0, 0.1, -0.1)
+opposite_face = 2
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114107, 1.78223, 0.00910103)
+billboard = 1
+double_sided = false
+font_size = 194
+outline_size = 32
+uppercase = true
+
+[editable path="d8_better"]

@@ -1,0 +1,96 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctf37t3r1aip3"]
+
+[ext_resource type="Script" path="res://Macros/create_category.gd" id="1_3yd7i"]
+[ext_resource type="Script" path="res://Macros/add_macro.gd" id="2_04uma"]
+[ext_resource type="PackedScene" uid="uid://ccpgopq42f1ol" path="res://Macros/macro_editor.tscn" id="3_xa5t2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1acuc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbcto"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="CreateCategory" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3yd7i")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Padding" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(1200, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1acuc")
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "New Category"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_vbcto")
+
+[node name="NameInput" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBoxContainer/NameInput"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Name "
+
+[node name="Input" type="LineEdit" parent="VBoxContainer/NameInput"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+placeholder_text = "..."
+
+[node name="MacrosLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Macros"
+
+[node name="MacroList" type="VBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddMacro" type="Button" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = " Add+ "
+script = ExtResource("2_04uma")
+
+[node name="MacroAdder" parent="VBoxContainer" instance=ExtResource("3_xa5t2")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = "Cancel"
+
+[node name="Save" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = "Save"

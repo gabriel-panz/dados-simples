@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6kvv7e7dihgt"]
+
+[sub_resource type="Theme" id="Theme_ad1ex"]
+
+[node name="D4" type="Button"]
+size_flags_horizontal = 3
+theme = SubResource("Theme_ad1ex")
+theme_override_font_sizes/font_size = 128
+text = "d4"

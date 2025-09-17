@@ -1,0 +1,78 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccpgopq42f1ol"]
+
+[ext_resource type="Script" path="res://Macros/macro_editor.gd" id="1_ort1b"]
+[ext_resource type="PackedScene" uid="uid://bsyvqhr3i0onr" path="res://GUI/dice_stash.tscn" id="2_v1a6l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o13if"]
+
+[node name="MacroEditor" type="VBoxContainer"]
+script = ExtResource("1_ort1b")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Macro Name: "
+
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+placeholder_text = "..."
+
+[node name="Padding" type="Panel" parent="."]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_o13if")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/bold_italics_font_size = 46
+theme_override_font_sizes/italics_font_size = 46
+theme_override_font_sizes/mono_font_size = 46
+theme_override_font_sizes/normal_font_size = 46
+theme_override_font_sizes/bold_font_size = 46
+fit_content = true
+
+[node name="Close" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = "Close
+"
+
+[node name="Panel2" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_o13if")
+
+[node name="Clear" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = "Clear
+"
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_o13if")
+
+[node name="Save" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = "Save"
+
+[node name="DiceStash" parent="." instance=ExtResource("2_v1a6l")]
+unique_name_in_owner = true
+layout_mode = 2

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://clvw32cw71nh8"]
+
+[ext_resource type="Script" path="res://Debug/log_line.gd" id="1_xew84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uevrq"]
+bg_color = Color(0.6, 0.596078, 0.6, 0)
+border_width_bottom = 8
+border_color = Color(0.561588, 0.827384, 0.788064, 0.72549)
+
+[node name="LogLine" type="HBoxContainer"]
+script = ExtResource("1_xew84")
+
+[node name="Label" type="Label" parent="."]
+custom_minimum_size = Vector2(1440, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_uevrq")
+autowrap_mode = 3

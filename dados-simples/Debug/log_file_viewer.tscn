@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0ojttf7xxgbj"]
+
+[ext_resource type="Script" path="res://Debug/log_file_viewer.gd" id="1_puscx"]
+
+[node name="LogFileViewer" type="VBoxContainer"]
+script = ExtResource("1_puscx")
+
+[node name="Load" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Load"
+
+[node name="Viewer" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Viewer"]
+layout_mode = 2

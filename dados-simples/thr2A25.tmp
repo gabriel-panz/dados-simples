@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://djvj8fdqdc7lf"]
+
+[ext_resource type="PackedScene" uid="uid://cq6lmg44o82p4" path="res://Dice/D6/d6.tscn" id="1_0t0j6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6152r"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3bwlx"]
+bounce = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6bvt"]
+size = Vector3(30, 20, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2rdbf"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_gjig8"]
+sky_material = SubResource("ProceduralSkyMaterial_2rdbf")
+
+[sub_resource type="Environment" id="Environment_0ieq5"]
+background_mode = 2
+sky = SubResource("Sky_gjig8")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_k21td"]
+size = Vector2(30, 30)
+
+[node name="ThrowBox" type="Node3D"]
+
+[node name="Box" type="Node3D" parent="."]
+
+[node name="Table" type="StaticBody3D" parent="Box"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24509, 0)
+shape = SubResource("BoxShape3D_6152r")
+
+[node name="Boundaries" type="StaticBody3D" parent="Box"]
+physics_material_override = SubResource("PhysicsMaterial_3bwlx")
+
+[node name="Wall" type="CollisionShape3D" parent="Box/Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -12.7999)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="Wall2" type="CollisionShape3D" parent="Box/Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 13.2001)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="Wall3" type="CollisionShape3D" parent="Box/Boundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12, 6, -0.799909)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="Wall4" type="CollisionShape3D" parent="Box/Boundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -14, 6, -0.799909)
+shape = SubResource("BoxShape3D_v6bvt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0ieq5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_k21td")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 19.8719, 0)
+
+[node name="D6" parent="." instance=ExtResource("1_0t0j6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.26107, -1.69835)

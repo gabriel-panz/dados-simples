@@ -1,0 +1,158 @@
+[gd_scene load_steps=6 format=3 uid="uid://icp2suqpr0bi"]
+
+[ext_resource type="Script" path="res://Macros/macro_menu.gd" id="1_a8gym"]
+[ext_resource type="Script" path="res://Macros/create_category.gd" id="2_2fvgb"]
+[ext_resource type="Script" path="res://Macros/add_macro.gd" id="2_axnqj"]
+[ext_resource type="PackedScene" uid="uid://ccpgopq42f1ol" path="res://Macros/macro_editor.tscn" id="3_cd88s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbcto"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="MacroMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a8gym")
+
+[node name="CategoryMenu" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CategoryMenu"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Your Categories"
+
+[node name="HSeparator" type="HSeparator" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_vbcto")
+
+[node name="Categories" type="VBoxContainer" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="CategoryItem" type="HBoxContainer" parent="CategoryMenu/VBoxContainer/Categories"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Padding" type="Panel" parent="CategoryMenu/VBoxContainer/Categories/CategoryItem"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="CategoryMenu/VBoxContainer/Categories/CategoryItem"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Your Category"
+
+[node name="Padding2" type="Panel" parent="CategoryMenu/VBoxContainer/Categories/CategoryItem"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Open" type="Button" parent="CategoryMenu/VBoxContainer/Categories/CategoryItem"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 46
+text = " Open "
+
+[node name="Padding3" type="Panel" parent="CategoryMenu/VBoxContainer/Categories/CategoryItem"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AddNew" type="Button" parent="CategoryMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = " Add+ "
+
+[node name="CreateCategory" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2fvgb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreateCategory"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CreateCategory/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "New Category"
+
+[node name="HSeparator" type="HSeparator" parent="CreateCategory/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxFlat_vbcto")
+
+[node name="NameInput" type="HBoxContainer" parent="CreateCategory/VBoxContainer"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CreateCategory/VBoxContainer/NameInput"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Name "
+
+[node name="Input" type="LineEdit" parent="CreateCategory/VBoxContainer/NameInput"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+placeholder_text = "..."
+
+[node name="MacrosLabel" type="Label" parent="CreateCategory/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "Macros"
+
+[node name="MacroList" type="VBoxContainer" parent="CreateCategory/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AddMacro" type="Button" parent="CreateCategory/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 46
+text = " Add+ "
+script = ExtResource("2_axnqj")
+
+[node name="MacroAdder" parent="CreateCategory/VBoxContainer" instance=ExtResource("3_cd88s")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Save" type="Button" parent="CreateCategory/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Save"
+
+[connection signal="pressed" from="CategoryMenu/VBoxContainer/AddNew" to="." method="_on_add_new_pressed"]

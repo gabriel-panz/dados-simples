@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://cq6lmg44o82p4"]
+
+[ext_resource type="PackedScene" uid="uid://cii2qdckl0wip" path="res://Dice/D6/d6.glb" id="1_gwxlf"]
+[ext_resource type="Script" path="res://Dice/die.gd" id="1_wsggp"]
+[ext_resource type="PackedScene" uid="uid://ybmex6otbudb" path="res://Dice/die_rc.tscn" id="3_hchby"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njgm3"]
+
+[node name="D6" type="RigidBody3D"]
+gravity_scale = 2.0
+freeze = true
+script = ExtResource("1_wsggp")
+die_name = "D6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_njgm3")
+
+[node name="d6" parent="." instance=ExtResource("1_gwxlf")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Raycasts" type="Node3D" parent="."]
+
+[node name="One" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+target_position = Vector3(0, 0, 0.1)
+opposite_face = 6
+
+[node name="Two" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+target_position = Vector3(0.1, 0, 0)
+opposite_face = 5
+
+[node name="Three" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0.1, 0)
+opposite_face = 4
+
+[node name="Four" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+opposite_face = 3
+
+[node name="Five" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+target_position = Vector3(-0.1, 0, 0)
+opposite_face = 2
+
+[node name="Six" parent="Raycasts" instance=ExtResource("3_hchby")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+target_position = Vector3(0, 0, -0.1)
+opposite_face = 1
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.183285, 1.78227, 0.0634997)
+billboard = 1
+double_sided = false
+font_size = 194
+outline_size = 32

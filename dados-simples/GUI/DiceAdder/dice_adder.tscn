@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://djvhn6y5sq0v3"]
+
+[ext_resource type="Script" path="res://GUI/DiceAdder/dice_adder.gd" id="1_cvuob"]
+[ext_resource type="PackedScene" uid="uid://c6kvv7e7dihgt" path="res://GUI/DiceButton.tscn" id="1_levrw"]
+[ext_resource type="Texture2D" uid="uid://cy2yh706uy54r" path="res://Dice/D4/d4.svg" id="3_ktvut"]
+[ext_resource type="Script" path="res://counter.gd" id="4_ooltp"]
+[ext_resource type="PackedScene" uid="uid://bvxnibsigefis" path="res://GUI/RemoveDiceButton.tscn" id="5_adnhg"]
+
+[node name="DiceAdder" type="VBoxContainer"]
+size_flags_horizontal = 3
+alignment = 1
+script = ExtResource("1_cvuob")
+
+[node name="Add" parent="." instance=ExtResource("1_levrw")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "+"
+
+[node name="CounterContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CounterContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+texture = ExtResource("3_ktvut")
+expand_mode = 2
+
+[node name="Count" type="Label" parent="CounterContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.577008, 0.577008, 0.577008, 1)
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_ooltp")
+
+[node name="Remove" parent="." instance=ExtResource("5_adnhg")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "-"

@@ -1,0 +1,65 @@
+[gd_scene load_steps=3 format=3 uid="uid://2v375pdtbuyt"]
+
+[ext_resource type="Script" path="res://Macros/MacroItem/macro_stash_item.gd" id="1_n63ae"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b805m"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="MacroItem" type="HBoxContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_n63ae")
+
+[node name="Padding4" type="Panel" parent="."]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Name"
+
+[node name="Padding" type="Panel" parent="."]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VSeparator" type="VSeparator" parent="."]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxFlat_b805m")
+
+[node name="Padding2" type="Panel" parent="."]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/bold_italics_font_size = 46
+theme_override_font_sizes/italics_font_size = 46
+theme_override_font_sizes/mono_font_size = 46
+theme_override_font_sizes/normal_font_size = 46
+theme_override_font_sizes/bold_font_size = 46
+text = "Roll"
+fit_content = true
+
+[node name="Add" type="Button" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = " Add "
+
+[node name="Padding5" type="Panel" parent="."]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

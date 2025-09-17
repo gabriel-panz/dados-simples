@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3 uid="uid://gem5dgcrki57"]
+
+[ext_resource type="Script" path="res://Dice/die.gd" id="1_8h5qh"]
+[ext_resource type="PackedScene" uid="uid://cs30vroajwvs6" path="res://Dice/D12/d12_better.glb" id="2_uofdp"]
+[ext_resource type="PackedScene" uid="uid://ybmex6otbudb" path="res://Dice/die_rc.tscn" id="3_qpbb7"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_36vvb"]
+points = PackedVector3Array(-0.000182807, 0.93399, 0.356624, -0.000182807, 0.93399, -0.35699, -0.934172, 0.356624, -0.000182927, -0.577365, 0.577182, 0.577182, -0.35699, -0.000182807, 0.934172, 0.356624, -0.000182807, 0.934172, 0.577182, 0.577182, 0.577182, 0.356624, -0.000182807, -0.934172, -0.35699, -0.000182807, -0.934172, -0.577365, 0.577182, -0.577365, 0.577182, 0.577182, -0.577365, -0.934172, -0.35699, -0.000182927, -0.000182807, -0.934172, 0.356624, -0.577365, -0.577365, 0.577182, 0.577182, -0.577365, 0.577182, 0.93399, -0.35699, -0.000182927, 0.93399, 0.356624, -0.000182927, 0.577182, -0.577365, -0.577365, -0.000182807, -0.934172, -0.35699, -0.577365, -0.577365, -0.577365)
+
+[node name="D12" type="RigidBody3D"]
+gravity_scale = 2.0
+freeze = true
+script = ExtResource("1_8h5qh")
+die_name = "D12"
+
+[node name="d12_better" parent="." instance=ExtResource("2_uofdp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_36vvb")
+
+[node name="Raycasts" type="Node3D" parent="."]
+
+[node name="One" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.374, -0.67, 0)
+target_position = Vector3(0.1, -0.1, 0)
+opposite_face = 7
+
+[node name="Two" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.442, -0.676)
+target_position = Vector3(0, -0.1, -0.1)
+opposite_face = 10
+
+[node name="Three" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.459, -0.67, 0)
+target_position = Vector3(-0.1, -0.1, 0)
+opposite_face = 9
+
+[node name="Four" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.442, 0.676)
+target_position = Vector3(0, -0.1, 0.1)
+opposite_face = 8
+
+[node name="Five" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.644532, -0.00445116, 0.418175)
+target_position = Vector3(0.12, 0, 0.09)
+opposite_face = 12
+
+[node name="Six" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.642801, 0, -0.416558)
+target_position = Vector3(0.12, 0, -0.09)
+opposite_face = 11
+
+[node name="Seven" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.374473, 0.669855, 0)
+target_position = Vector3(-0.1, 0.1, 0)
+opposite_face = 1
+
+[node name="Eight" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.442, -0.676)
+target_position = Vector3(0, 0.1, -0.1)
+opposite_face = 4
+
+[node name="Nine" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45911, 0.669855, 0)
+target_position = Vector3(0.1, 0.1, 0)
+opposite_face = 3
+
+[node name="Ten" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.442255, 0.676)
+target_position = Vector3(0, 0.1, 0.1)
+opposite_face = 2
+
+[node name="Eleven" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.643, 0, 0.417)
+target_position = Vector3(-0.12, 0, 0.09)
+opposite_face = 6
+
+[node name="Twelve" parent="Raycasts" instance=ExtResource("3_qpbb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.643, 0, -0.417)
+target_position = Vector3(-0.12, 0, -0.09)
+opposite_face = 5
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00114107, 1.78223, 0.00910103)
+billboard = 1
+double_sided = false
+font_size = 194
+outline_size = 32
+uppercase = true
